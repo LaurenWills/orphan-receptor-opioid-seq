@@ -9,7 +9,7 @@ Analysis code for:
 ## Contents
 
 - `single_cell_analysis.py` — snRNA-seq pipeline (full dataset + MHb subclustering)
-- `spatial_analysis.py` — Visium HD spatial transcriptomics pipeline *(coming soon)*
+- `spatial_analysis.py` — Visium HD spatial transcriptomics pipeline (cell2location)
 
 ---
 
@@ -44,6 +44,41 @@ Raw and processed data will be made available on GEO upon publication (accession
 
 Update `BaseDirectory` and `sample_name` at the top of the script to point to your local data directory.
 CellBender-filtered `.h5` files and barcode `.csv` files are expected as input.
+
+---
+
+## Spatial Transcriptomics Pipeline
+
+### Overview
+
+Visium HD spatial transcriptomics data was processed using a Scanpy-based pipeline with cell type
+deconvolution performed using cell2location. The snRNA-seq dataset (Food Control animals only) was
+used as a reference to deconvolve cell type abundances across Visium HD bins. The medial habenula
+(MHb) region of interest was manually delineated on each tissue section using an interactive polygon
+ROI tool. Two tissue slices were processed and combined for downstream analysis.
+
+### Dependencies
+
+```
+scanpy
+cell2location
+numpy
+pandas
+matplotlib
+seaborn
+scikit-image
+ipywidgets
+openpyxl
+torch
+```
+
+### Usage
+
+Update `BaseDirectory` and `SpatialBaseDirectory` at the top of the script to point to your local
+data directories. Outputs from `single_cell_analysis.py` (`full_dataset.h5ad`, `mhb_subclustered.h5ad`,
+and `_scanpy_adata_preMITO.h5ad`) are required as input. Visium HD data is expected in standard
+10x Genomics output format. The interactive ROI tool requires a Jupyter environment with
+`%matplotlib widget` enabled.
 
 ---
 
