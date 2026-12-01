@@ -177,6 +177,12 @@ sc.pl.scatter(adata, x='n_counts', y='percent_mito',
 sc.pl.scatter(adata, x='n_counts', y='n_genes',
               save='_' + sample_name + '_genes_counts')
 
+# --- Save checkpoint before mitochondrial filtering ---
+# Raw counts preserved here — used as input for cell2location reference
+results_file_premito = os.path.join(BaseDirectory, sample_name + '_scanpy_adata_preMITO.h5ad')
+adata.write(results_file_premito)
+# To restore: adata = sc.read(results_file_premito)
+
 # --- Mitochondrial Filtering ---
 max_mito = 0.05
 adata = adata[adata.obs['percent_mito'] < max_mito, :].copy()
